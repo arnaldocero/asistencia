@@ -43,7 +43,7 @@ $stmt = $conn->prepare("
     FROM 
         asistencia a 
     INNER JOIN 
-        test_ninos n 
+        ninos n 
     ON 
         a.id_nino = n.id_nino 
     WHERE 

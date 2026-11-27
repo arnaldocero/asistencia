@@ -18,7 +18,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $telefono_delpadre = $_POST['padrephone'];
 
     // Nuevo campo: diagnóstico (checkbox)
-    $tiene_diagnostico = isset($_POST['diagnostico']) ? 1 : 0;
+    // Texto '0'/'1' para la columna ENUM('0','1')
+    $tiene_diagnostico = isset($_POST['diagnostico']) ? '1' : '0';
 
     // Calcular área según edad (rangos en tbl_areas)
     $edad = calcular_edad($fecha_nacimiento);
@@ -33,7 +34,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     }
 
     if ($id_nino) {
-        $stmt = $conn->prepare("UPDATE test_ninos 
+        $stmt = $conn->prepare("UPDATE ninos 
             SET nombre = ?, apellido = ?, fecha_nacimiento = ?, nombre_padre = ?, telefono = ?, idarea = ?, tiene_diagnostico = ?
             WHERE id_nino = ?");
 

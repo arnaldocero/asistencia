@@ -18,7 +18,7 @@ $sql = "SELECT
             n.codigo_qr,
             n.fecha_nacimiento
         FROM asistencia a 
-        INNER JOIN test_ninos n ON a.id_nino = n.id_nino 
+        INNER JOIN ninos n ON a.id_nino = n.id_nino 
         WHERE a.fecha_asistencia = ? 
           AND a.estado = '1' 
           AND a.id_asistencia > ? 

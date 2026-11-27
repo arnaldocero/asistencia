@@ -14,7 +14,7 @@ if ($conn->connect_error) {
 
 $stmt = $conn->prepare("SELECT a.id_asistencia, a.id_nino, n.nombre, n.apellido, n.nombre_padre, n.telefono, a.estado 
                         FROM asistencia a 
-                        INNER JOIN test_ninos n ON a.id_nino = n.id_nino 
+                        INNER JOIN ninos n ON a.id_nino = n.id_nino 
                         WHERE a.estado = '1' AND a.fecha_asistencia = CURDATE() 
                         ORDER BY a.hora_entrada DESC");
 

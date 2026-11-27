@@ -13,7 +13,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['id_nino'])) {
 
     // Borrado lógico: el niño deja de aparecer en listados y búsquedas,
     // pero se conserva junto con su historial de asistencia para los reportes.
-    $stmt_nino = $conn->prepare("UPDATE test_ninos SET activo = 0, fecha_baja = NOW() WHERE id_nino = ? AND activo = 1");
+    $stmt_nino = $conn->prepare("UPDATE ninos SET activo = 0, fecha_baja = NOW() WHERE id_nino = ? AND activo = 1");
     $stmt_nino->bind_param("i", $id_nino);
 
     if (!$stmt_nino->execute()) {

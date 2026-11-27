@@ -4,12 +4,12 @@ include('../ajax/db_connect.php');
 require_once __DIR__ . '/../ajax/areas.php';
 
 // Recalcula el área de todos los niños según su edad actual (rangos en tbl_areas)
-$sql = "SELECT id_nino, fecha_nacimiento, idarea FROM test_ninos WHERE activo = 1";
+$sql = "SELECT id_nino, fecha_nacimiento, idarea FROM ninos WHERE activo = 1";
 $result = $conn->query($sql);
 
 $updated = 0;
 $omitidos = 0;
-$stmtUpdate = $conn->prepare("UPDATE test_ninos SET idarea = ? WHERE id_nino = ?");
+$stmtUpdate = $conn->prepare("UPDATE ninos SET idarea = ? WHERE id_nino = ?");
 
 while ($row = $result->fetch_assoc()) {
     $idarea = obtener_area_por_edad($conn, calcular_edad($row['fecha_nacimiento']));

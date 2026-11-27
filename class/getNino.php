@@ -9,7 +9,7 @@ if (isset($_GET['id'])) {
     $id_nino = intval($_GET['id']);
 
     // 1️⃣ Obtener datos del niño
-    $sql = "SELECT * FROM test_ninos WHERE id_nino = ?";
+    $sql = "SELECT * FROM ninos WHERE id_nino = ?";
     $stmt = $conn->prepare($sql);
 
     if (!$stmt) {

@@ -21,7 +21,7 @@ if ($conn->connect_error) {
 // Preparar la consulta SQL utilizando sentencias preparadas
 $stmt = $conn->prepare("SELECT n.id_nino, n.nombre, n.apellido, n.nombre_padre, n.telefono,
                                CAST(n.fecha_nacimiento AS CHAR) AS fecha_nacimiento
-                        FROM test_ninos n WHERE n.activo = 1 ORDER BY n.nombre;");
+                        FROM ninos n WHERE n.activo = 1 ORDER BY n.nombre;");
 
 if (!$stmt) {
     echo json_encode(['status' => 'error', 'message' => 'Error al preparar la consulta.' . registrar_error_bd($conn->error)]);

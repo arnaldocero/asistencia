@@ -54,7 +54,7 @@ for ($intento = 1; $intento <= $max_intentos; $intento++) {
         $stmtCheck->close();
 
         // 2. Obtener datos del niño
-        $sqlNino = "SELECT nombre, apellido, codigo_qr AS qr, fecha_nacimiento FROM test_ninos WHERE id_nino = ? AND activo = 1";
+        $sqlNino = "SELECT nombre, apellido, codigo_qr AS qr, fecha_nacimiento FROM ninos WHERE id_nino = ? AND activo = 1";
         $stmtNino = $conn->prepare($sqlNino);
         $stmtNino->bind_param("i", $id_nino);
         $stmtNino->execute();

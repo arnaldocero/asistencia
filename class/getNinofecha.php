@@ -6,7 +6,7 @@ header('Content-Type: application/json');
 if (isset($_GET['id'])) {
     $id = intval($_GET['id']);
 
-    $sql = "SELECT fecha_nacimiento, nombre_padre, telefono FROM test_ninos WHERE id_nino = ?";
+    $sql = "SELECT fecha_nacimiento, nombre_padre, telefono FROM ninos WHERE id_nino = ?";
     $stmt = $conn->prepare($sql);
 
     if (!$stmt) {

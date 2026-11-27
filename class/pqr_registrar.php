@@ -36,7 +36,7 @@ if (mb_strlen($descripcion) < 10) {
 // El niño es opcional; si viene, debe existir y estar activo
 $id_nino = $id_nino > 0 ? $id_nino : null;
 if ($id_nino !== null) {
-    $stmt = $conn->prepare("SELECT id_nino FROM test_ninos WHERE id_nino = ? AND activo = 1");
+    $stmt = $conn->prepare("SELECT id_nino FROM ninos WHERE id_nino = ? AND activo = 1");
     $stmt->bind_param("i", $id_nino);
     $stmt->execute();
     if (!$stmt->get_result()->fetch_assoc()) {

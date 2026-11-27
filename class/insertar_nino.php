@@ -16,7 +16,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $fecha_nacimiento  = trim($_POST['fechaNacimiento'] ?? '');
     $nombre_padre      = trim($_POST['padrename'] ?? '');
     $telefono_delpadre = trim($_POST['padrephone'] ?? '');
-    $tiene_diagnostico = isset($_POST['diagnostico']) ? 1 : 0;
+    // Texto '0'/'1': la columna es ENUM('0','1') y un número 1 guardaría la PRIMERA opción ('0')
+    $tiene_diagnostico = isset($_POST['diagnostico']) ? '1' : '0';
 
     if (empty($nombre_nino) || empty($apellido_nino)) {
         echo json_encode(['status' => 'error', 'message' => 'El nombre y apellido del niño son obligatorios']);
@@ -43,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // 3. Validación estricta anti-duplicados (Evita doble registro aunque vengan de celular o PC)
     // Comprueba coincidencia exacta sin importar mayúsculas/minúsculas ni espacios extra
-    $check_stmt = $conn->prepare("SELECT id_nino, idarea, activo FROM test_ninos WHERE LOWER(TRIM(nombre)) = LOWER(?) AND LOWER(TRIM(apellido)) = LOWER(?) ORDER BY activo DESC LIMIT 1");
+    $check_stmt = $conn->prepare("SELECT id_nino, idarea, activo FROM ninos WHERE LOWER(TRIM(nombre)) = LOWER(?) AND LOWER(TRIM(apellido)) = LOWER(?) ORDER BY activo DESC LIMIT 1");
     if ($check_stmt === false) {
         echo json_encode(['status' => 'error', 'message' => 'Error al preparar la verificación.' . registrar_error_bd($conn->error)]);
         exit();
@@ -61,10 +62,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         // en lugar de crear un duplicado, así conserva su historial de asistencia.
         if ((int)$ninoExistente['activo'] === 0) {
             $id_nino = (int)$ninoExistente['id_nino'];
-            $stmtReact = $conn->prepare("UPDATE test_ninos SET activo = 1, fecha_baja = NULL,
+            $stmtReact = $conn->prepare("UPDATE ninos SET activo = 1, fecha_baja = NULL,
                 fecha_nacimiento = ?, nombre_padre = ?, telefono = ?, idarea = ?, tiene_diagnostico = ?
                 WHERE id_nino = ?");
-            $stmtReact->bind_param("sssiii", $fecha_nacimiento, $nombre_padre, $telefono_delpadre, $area, $tiene_diagnostico, $id_nino);
+            $stmtReact->bind_param("sssisi", $fecha_nacimiento, $nombre_padre, $telefono_delpadre, $area, $tiene_diagnostico, $id_nino);
             if (!$stmtReact->execute()) {
                 echo json_encode(['status' => 'error', 'message' => 'Error al reactivar el niño.' . registrar_error_bd($stmtReact->error)]);
                 exit();
@@ -89,8 +90,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $check_stmt->close();
 
-    // 4. Inserción en test_ninos
-    $stmt = $conn->prepare("INSERT INTO test_ninos 
+    // 4. Inserción en ninos
+    $stmt = $conn->prepare("INSERT INTO ninos 
         (nombre, apellido, fecha_nacimiento, nombre_padre, telefono, idarea, tiene_diagnostico) 
         VALUES (?, ?, ?, ?, ?, ?, ?)");
 
@@ -99,7 +100,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit();
     }
 
-    $stmt->bind_param("sssssii", $nombre_nino, $apellido_nino, $fecha_nacimiento, $nombre_padre, $telefono_delpadre, $area, $tiene_diagnostico);
+    $stmt->bind_param("sssssis", $nombre_nino, $apellido_nino, $fecha_nacimiento, $nombre_padre, $telefono_delpadre, $area, $tiene_diagnostico);
 
     if ($stmt->execute()) {
         $id_nino = $stmt->insert_id;
@@ -141,7 +142,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         // 7. Actualizar la ruta del QR en la base de datos
-        $update_stmt = $qr_generado ? $conn->prepare("UPDATE test_ninos SET codigo_qr = ? WHERE id_nino = ?") : false;
+        $update_stmt = $qr_generado ? $conn->prepare("UPDATE ninos SET codigo_qr = ? WHERE id_nino = ?") : false;
         if ($update_stmt) {
             $update_stmt->bind_param("si", $ruta_qr, $id_nino);
             $update_stmt->execute();

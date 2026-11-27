@@ -10,7 +10,7 @@ $sql = "
     SELECT 
         CONCAT(nombre, ' ', apellido) AS nombre_completo,
         DATE(CONCAT(?, '-', LPAD(MONTH(fecha_nacimiento), 2, '0'), '-', LPAD(DAY(fecha_nacimiento), 2, '0'))) AS cumple_este_anio
-    FROM test_ninos
+    FROM ninos
     WHERE activo = 1
     ORDER BY MONTH(fecha_nacimiento), DAY(fecha_nacimiento)
 ";

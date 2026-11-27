@@ -18,7 +18,7 @@ if (strlen($term) < 2) {
 $todos = (isset($_GET['todos']) && $_GET['todos'] === '1') ? '1' : '0';
 
 $sql = "SELECT n.id_nino, n.nombre, n.apellido, n.nombre_padre, n.idarea, a.nombre_area
-        FROM test_ninos n
+        FROM ninos n
         LEFT JOIN tbl_areas a ON a.id_area = n.idarea
         WHERE n.activo = 1
           AND (n.nombre LIKE ? OR n.apellido LIKE ? OR CONCAT(n.nombre, ' ', n.apellido) LIKE ?)

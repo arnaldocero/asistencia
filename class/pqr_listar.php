@@ -17,7 +17,7 @@ $sql = "SELECT p.id_pqr, p.tipo, p.nombre_solicitante, p.telefono, p.descripcion
                ur.nombre_usuario AS registrado_por,
                ua.nombre_usuario AS actualizado_por
         FROM pqr p
-        LEFT JOIN test_ninos n ON n.id_nino = p.id_nino
+        LEFT JOIN ninos n ON n.id_nino = p.id_nino
         LEFT JOIN usuarios ur ON ur.id_usuario = p.id_usuario_registro
         LEFT JOIN usuarios ua ON ua.id_usuario = p.id_usuario_actualiza
         WHERE 1 = 1"

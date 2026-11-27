@@ -8,7 +8,7 @@ if (isset($_POST['id_nino'])) {
     $id_nino = $_POST['id_nino'];
 
     // Preparar la consulta para obtener el id_area del niño
-    $sql = "SELECT idarea FROM test_ninos WHERE id_nino = ?";
+    $sql = "SELECT idarea FROM ninos WHERE id_nino = ?";
     $stmt = $conn->prepare($sql);
     $stmt->bind_param("i", $id_nino);
     $stmt->execute();
