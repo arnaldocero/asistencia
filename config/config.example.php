@@ -16,4 +16,8 @@ return [
     // SOLO PARA PRUEBAS EN LOCAL: simula la fecha de hoy para el aviso de cumpleaños
     // del primer domingo (ej. '2026-11-01'). Dejar vacío en producción.
     'fecha_prueba_cumpleanos' => '',
+
+    // Carpeta de respaldos de la base (FUERA de public_html). Vacío = automática:
+    // dos niveles por encima del proyecto, ej. /home/usuario/respaldos_asistencia
+    'carpeta_respaldos' => '',
 ];

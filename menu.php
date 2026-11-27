@@ -118,6 +118,15 @@
                   ><span class="hide-menu">Usuarios</span></a
                 >
               </li>
+              <li class="sidebar-item">
+                <a
+                  class="sidebar-link waves-effect waves-dark sidebar-link"
+                  href="respaldos.php"
+                  aria-expanded="false"
+                  ><i class="mdi mdi-database"></i
+                  ><span class="hide-menu">Respaldos</span></a
+                >
+              </li>
               <?php } ?>
 
               

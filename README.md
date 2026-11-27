@@ -11,7 +11,7 @@ Aplicación web para registrar la asistencia diaria de los niños de Casa Kids. 
 - **Sincronización celular → PC**: el PC con impresora consulta cada 4 s e imprime los registros hechos desde celulares.
 - **Reportes** por mes, área y turno, y un **calendario de cumpleaños**.
 - **PQR**: peticiones, quejas, reclamos y sugerencias. Recepción las registra y ve las suyas; el administrador ve todas, cambia el estado (pendiente, en proceso, resuelta) y responde.
-- **Administración** (solo rol `admin`): eliminar niños (borrado lógico) y gestionar usuarios: crear, cambiar rol o contraseña y desactivar.
+- **Administración** (solo rol `admin`): eliminar niños (borrado lógico), gestionar usuarios (crear, cambiar rol o contraseña, desactivar, desbloquear) y respaldos de la base de datos.
 - **Consecutivos**: se reinician solos cada día; el primer sticker de cada área es 301, 501, 701 o 901.
 
 ## Tecnologías
@@ -37,7 +37,7 @@ dist/js/miconfig.js     Lógica de check-in, tablas, sincronización e impresió
 dist/js/sesion.js       CSRF, redirección al login con 401 y escaparHtml()
 dist/img/codigosqr/     QR generados (no se suben a git)
 sql_file/               Estructura de la BD y migraciones
-*.php (raíz)            Páginas: index, listaninos, reportes, charts, cumpleanos, pqr, usuarios, login, registro
+*.php (raíz)            Páginas: index, listaninos, reportes, charts, cumpleanos, pqr, usuarios, respaldos, login, registro
 ```
 
 ## Instalación local (XAMPP)
@@ -52,10 +52,27 @@ sql_file/               Estructura de la BD y migraciones
 
 ## Despliegue en producción
 
-1. Sube los archivos **sin sobrescribir** `config/config.local.php` ni `dist/img/codigosqr/` del servidor.
-2. Si es la primera vez, crea en el servidor `config/config.local.php` con las credenciales de producción.
-3. Ejecuta en phpMyAdmin las migraciones nuevas de `sql_file/migraciones/`. Todas se pueden ejecutar más de una vez sin problema.
-4. Una vez al mes, abre `class/actualizar_areas_por_edad.php` con sesión iniciada para recalcular las áreas de los niños que cumplieron años.
+1. Respalda la base (pantalla **Respaldos** → Crear respaldo ahora, o phpMyAdmin → Exportar).
+2. Ejecuta en phpMyAdmin las migraciones nuevas de `sql_file/migraciones/`, en orden de fecha. Lee el comentario de cada una: la mayoría se puede repetir, pero `2026-11-26_renombrar_ninos_utf8mb4.sql` no.
+3. Actualiza el código: cPanel → Git™ Version Control → Manage → Pull or Deploy → Update from Remote. No se tocan `config/config.local.php` ni `dist/img/codigosqr/`.
+4. Si es la primera vez, crea en el servidor `config/config.local.php` con las credenciales de producción.
+
+Las áreas de los niños se recalculan solas una vez al día al abrir la pantalla de check-in.
+
+## Respaldos automáticos
+
+`scripts/respaldo_bd.php` genera cada noche un respaldo completo (`.sql.gz`) y borra los de más de 30 días. Se guardan **fuera de public_html**, en `/home/<usuario>/respaldos_asistencia/` (configurable con `carpeta_respaldos` en `config.local.php`).
+
+Configuración (una sola vez) en cPanel → **Trabajos de cron** → Agregar:
+
+- Configuración común: **Una vez al día** (por ejemplo minuto `0`, hora `3`).
+- Comando (ajusta la ruta de PHP a la de tu hosting; cPanel → Seleccionar versión de PHP la muestra):
+
+```
+/usr/local/bin/php /home/medical6/public_html/asistenciacasakids/scripts/respaldo_bd.php
+```
+
+La pantalla **Respaldos** (admin) lista los respaldos, permite descargarlos, crear uno en el momento y avisa si el automático lleva más de 2 días sin ejecutarse. Para restaurar: phpMyAdmin → seleccionar la base → **Importar** → el archivo `.sql.gz`.
 
 ## Equipos
 
