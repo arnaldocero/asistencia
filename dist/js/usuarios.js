@@ -29,6 +29,13 @@ $(document).ready(function() {
         actualizarUsuario({ id_usuario: boton.data("id"), accion: "activo", activo: activar ? 1 : 0 });
     });
 
+    // Desbloquear (bloqueo por 3 intentos fallidos de inicio de sesión)
+    $("#tablaUsuarios").on("click", ".btn-desbloquear", function() {
+        const boton = $(this);
+        if (!confirm("¿Desbloquear a " + boton.data("nombre") + "? Podrá intentar iniciar sesión de inmediato.")) return;
+        actualizarUsuario({ id_usuario: boton.data("id"), accion: "desbloquear" });
+    });
+
     // Abrir el modal de contraseña
     $("#tablaUsuarios").on("click", ".btn-contrasena", function() {
         $("#formContrasena")[0].reset();
@@ -78,8 +85,15 @@ function cargarUsuarios() {
                             '<option value="admin"' + (u.rol === "admin" ? " selected" : "") + ">Administrador</option>" +
                         "</select>" +
                     "</td>" +
-                    "<td>" + (activo ? '<span class="badge bg-success">Activo</span>' : '<span class="badge bg-secondary">Desactivado</span>') + "</td>" +
+                    "<td>" + (activo ? '<span class="badge bg-success">Activo</span>' : '<span class="badge bg-secondary">Desactivado</span>') +
+                        (u.minutos_bloqueo > 0
+                            ? ' <span class="badge bg-danger" title="3 intentos fallidos de inicio de sesión">Bloqueado ' + parseInt(u.minutos_bloqueo) + ' min</span>'
+                            : "") +
+                    "</td>" +
                     "<td>" +
+                        (u.minutos_bloqueo > 0
+                            ? '<button class="btn btn-sm btn-danger btn-desbloquear" data-id="' + id + '" data-nombre="' + nombre + '">Desbloquear</button> '
+                            : "") +
                         '<button class="btn btn-sm btn-primary btn-contrasena" data-id="' + id + '" data-nombre="' + nombre + '">Cambiar contraseña</button> ' +
                         (u.es_yo ? "" :
                             '<button class="btn btn-sm ' + (activo ? "btn-warning" : "btn-success") + ' btn-activo" data-id="' + id + '" data-nombre="' + nombre + '" data-activo="' + (activo ? 1 : 0) + '">' +

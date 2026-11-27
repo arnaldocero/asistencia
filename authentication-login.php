@@ -225,13 +225,22 @@
                     url: 'class/login.php',
                     data: $(this).serialize(),
                     success: function(response){
+                        // Algunas respuestas traen un número: "error_contrasena|2", "error_bloqueado|15"
+                        var partes = String(response).trim().split('|');
+                        response = partes[0];
+                        var numero = parseInt(partes[1], 10);
                         if(response == 'success'){
                             $('#resultado').text('Login exitoso. Redirigiendo...');
                             setTimeout(function(){
                                 window.location.href = 'index.php'; // Cambia a la página que deseas redirigir después del login
                             }, 2000);
                         } else if(response == 'error_contrasena') {
-                            $('#resultado').text('Contraseña incorrecta.');
+                            $('#resultado').text('Contraseña incorrecta.' + (numero > 0
+                                ? ' Te ' + (numero === 1 ? 'queda 1 intento' : 'quedan ' + numero + ' intentos') + ' antes de que el usuario se bloquee.'
+                                : ''));
+                        } else if(response == 'error_bloqueado') {
+                            $('#resultado').text('Usuario bloqueado por intentos fallidos. Intenta de nuevo en ' +
+                                numero + (numero === 1 ? ' minuto' : ' minutos') + ' o pide a un administrador que lo desbloquee.');
                         } else if(response == 'error_usuario') {
                             $('#resultado').text('Usuario no encontrado.');
                         } else if(response == 'error_inactivo') {

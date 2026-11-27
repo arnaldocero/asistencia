@@ -67,6 +67,14 @@ switch ($accion) {
         $stmt = $conn->prepare("UPDATE usuarios SET contrasena = ? WHERE id_usuario = ?");
         $stmt->bind_param("si", $hash, $id_usuario);
         $mensaje = 'Contraseña actualizada';
+        $desbloquear_tambien = true; // con contraseña nueva, el bloqueo por intentos ya no tiene sentido
+        break;
+
+    case 'desbloquear':
+        // Quita el bloqueo por intentos fallidos de login antes de que pasen los 15 minutos
+        $stmt = $conn->prepare("UPDATE usuarios SET intentos_fallidos = 0, bloqueado_hasta = NULL WHERE id_usuario = ?");
+        $stmt->bind_param("i", $id_usuario);
+        $mensaje = 'Usuario desbloqueado: ya puede iniciar sesión';
         break;
 
     case 'activo':
@@ -93,5 +101,16 @@ if (!$stmt->execute()) {
     responder('error', 'Error al actualizar el usuario.' . registrar_error_bd($stmt->error));
 }
 $stmt->close();
+
+if (!empty($desbloquear_tambien)) {
+    try {
+        $stmt = $conn->prepare("UPDATE usuarios SET intentos_fallidos = 0, bloqueado_hasta = NULL WHERE id_usuario = ?");
+        $stmt->bind_param("i", $id_usuario);
+        $stmt->execute();
+        $stmt->close();
+    } catch (mysqli_sql_exception $e) {
+        error_log('usuarios_actualizar: ' . $e->getMessage()); // sin la migración de intentos de login
+    }
+}
 $conn->close();
 responder('success', $mensaje);
