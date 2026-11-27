@@ -29,7 +29,7 @@ include("class/verificar_sesion.php");
     <link href="assets/libs/flot/css/float-chart.css" rel="stylesheet" />
     <link href="assets/libs/toastr/build/toastr.min.css" rel="stylesheet" />
     <link href="dist/css/style.min.css" rel="stylesheet" />
-    <link href="dist/css/stylemio.css?j=1" rel="stylesheet" />
+    <link href="dist/css/stylemio.css?v=<?php echo filemtime(__DIR__ . '/dist/css/stylemio.css'); ?>" rel="stylesheet" />
     <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css" rel="stylesheet">
     <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->

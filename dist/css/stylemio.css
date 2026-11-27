@@ -121,3 +121,18 @@
   background-color: #2f96b4 !important;
   color: #fff !important;
 }
+/* Modales de Bootstrap (Usuarios, PQR...): las reglas de arriba son para el modal
+   propio de "Registro de niño" y no deben afectarlos. Sin esto el modal de Bootstrap
+   quedaba DEBAJO de su fondo oscuro (z-index 1000 < 1040) y no se podía usar. */
+.modal.fade {
+    z-index: 1055;
+    background-color: transparent; /* el fondo oscuro lo pone Bootstrap (.modal-backdrop) */
+}
+.modal-dialog .modal-content {
+    margin: 0;
+    padding: 0;
+    width: auto;
+    max-height: none;
+    overflow-y: visible;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}

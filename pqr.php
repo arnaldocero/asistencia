@@ -35,7 +35,7 @@ include("class/verificar_sesion.php");
     />
     <link href="dist/css/style.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
-    <link href="dist/css/stylemio.css?j=1" rel="stylesheet" />
+    <link href="dist/css/stylemio.css?v=<?php echo filemtime(__DIR__ . '/dist/css/stylemio.css'); ?>" rel="stylesheet" />
     <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
     <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
     <!--[if lt IE 9]>
