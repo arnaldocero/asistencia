@@ -94,9 +94,12 @@ CREATE TABLE `asistencia` (
   `hora_entrada` time NOT NULL,
   `hora_salida` time DEFAULT NULL,
   `estado` enum('0','1') DEFAULT NULL,
+  `id_usuario_registro` int(11) DEFAULT NULL,
   PRIMARY KEY (`id_asistencia`),
   UNIQUE KEY `unique_nino_fecha` (`id_nino`,`fecha_asistencia`),
   KEY `fk_id_areas` (`id_area`),
+  KEY `idx_asistencia_usuario` (`id_usuario_registro`),
+  CONSTRAINT `fk_asistencia_usuario` FOREIGN KEY (`id_usuario_registro`) REFERENCES `usuarios` (`id_usuario`),
   CONSTRAINT `fk_id_areas` FOREIGN KEY (`id_area`) REFERENCES `tbl_areas` (`id_area`),
   CONSTRAINT `fk_id_ninos` FOREIGN KEY (`id_nino`) REFERENCES `ninos` (`id_nino`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;

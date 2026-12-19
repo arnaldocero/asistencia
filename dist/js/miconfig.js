@@ -258,6 +258,13 @@ function obtenerareas() {
     });
 }
 
+// "08:42:10" -> "8:42 am"
+function horaCorta(hora) {
+    const [h, m] = String(hora || '').split(':').map(Number);
+    if (isNaN(h) || isNaN(m)) return '';
+    return (h % 12 || 12) + ':' + String(m).padStart(2, '0') + (h < 12 ? ' am' : ' pm');
+}
+
 function obtenerninos() {
     $.ajax({
         type: "GET",
@@ -280,6 +287,7 @@ function obtenerninos() {
                         escaparHtml(nino.apellido),
                         escaparHtml(nino.nombre_padre),
                         escaparHtml(nino.telefono),
+                        escaparHtml(nino.registrado_por || '-') + '<br><small class="text-muted">' + horaCorta(nino.hora_entrada) + '</small>',
                         '<button id="ingresarsalir' + nino.id_nino + '" class="btn btn-sm btn-success" style="color: white;" onclick="registrarAsistencia(' + nino.id_nino + ', 1)">Ingresado</button>',
                         '<button class="btn btn-sm btn-primary" onclick="printTicketAgain(' + nino.id_nino + ',' + nino.id_asistencia + ')" title="Imprimir sticker"><i class="fas fa-print"></i></button>'
                     ]);

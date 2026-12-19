@@ -12,9 +12,16 @@ if ($conn->connect_error) {
     exit();
 }
 
-$stmt = $conn->prepare("SELECT a.id_asistencia, a.id_nino, n.nombre, n.apellido, n.nombre_padre, n.telefono, a.estado 
+// Quién hizo el check-in y a qué hora (vacío en registros anteriores a la auditoría)
+$con_usuario = asistencia_guarda_usuario($conn);
+$campo_usuario = $con_usuario ? "u.nombre_usuario" : "NULL";
+$join_usuario = $con_usuario ? "LEFT JOIN usuarios u ON u.id_usuario = a.id_usuario_registro" : "";
+
+$stmt = $conn->prepare("SELECT a.id_asistencia, a.id_nino, n.nombre, n.apellido, n.nombre_padre, n.telefono, a.estado,
+                               a.hora_entrada, $campo_usuario AS registrado_por
                         FROM asistencia a 
                         INNER JOIN ninos n ON a.id_nino = n.id_nino 
+                        $join_usuario
                         WHERE a.estado = '1' AND a.fecha_asistencia = CURDATE() 
                         ORDER BY a.hora_entrada DESC");
 

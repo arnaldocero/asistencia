@@ -592,7 +592,8 @@ include("class/verificar_sesion.php");
                           <th>Nombre</th>
                           <th>Appellidos</th>
                           <th>Nombre del Papá</th>
-                          <th>Telélono</th>
+                          <th>Teléfono</th>
+                          <th>Registró</th>
                           <th>Asistencia</th>
                           <th>Acciones</th>
                         </tr>
@@ -606,7 +607,8 @@ include("class/verificar_sesion.php");
                           <th>Nombre</th>
                           <th>Appellidos</th>
                           <th>Nombre del Papá</th>
-                          <th>Telélono</th>
+                          <th>Teléfono</th>
+                          <th>Registró</th>
                           <th>Asistencia</th>
                           <th>Acciones</th>
                         </tr>

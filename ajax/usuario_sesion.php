@@ -28,3 +28,11 @@ function estado_usuario_actual($conn, $id_usuario)
     }
     return ['activo' => (int)$row['activo'] === 1, 'rol' => $row['rol']];
 }
+
+// true si la tabla asistencia ya guarda quién hizo el check-in (migración
+// 2026-12-18_asistencia_usuario.sql). Sin ella el check-in funciona igual que antes.
+function asistencia_guarda_usuario($conn)
+{
+    $res = $conn->query("SHOW COLUMNS FROM asistencia LIKE 'id_usuario_registro'");
+    return $res && $res->num_rows > 0;
+}
