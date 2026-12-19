@@ -32,15 +32,16 @@ $(document).ready(function() {
     }
 
     // Cargar datos en los tres bloques con diferentes horarios
-    cargarAsistencia('mañana', 'tabla1');     // 08:30 a 10:40
-    cargarAsistencia('mediodia', 'tabla2');   // 10:41 a 13:00
-    cargarAsistencia('tarde', 'tabla3');      // 15:30 a 18:00
-});
-// Botón para actualizar los 3 turnos
-$('#actualizarTurnos').click(function () {
-    cargarAsistencia('mañana', 'tabla1');
-    cargarAsistencia('mediodia', 'tabla2');
-    cargarAsistencia('tarde', 'tabla3');
+    cargarAsistencia('mañana', 'tabla1');     // 08:00 a 10:30 (servicio 8:30 am)
+    cargarAsistencia('mediodia', 'tabla2');   // 10:31 a 13:00 (servicio 11:00 am)
+    cargarAsistencia('tarde', 'tabla3');      // 15:30 a 18:00 (servicio 4:00 pm)
+
+    // Botón para actualizar los 3 turnos (dentro de este bloque, donde existe cargarAsistencia)
+    $('#actualizarTurnos').click(function () {
+        cargarAsistencia('mañana', 'tabla1');
+        cargarAsistencia('mediodia', 'tabla2');
+        cargarAsistencia('tarde', 'tabla3');
+    });
 });
 // Buscar asistencia por fecha y turno
 $('#buscarAsistencia').click(function () {
@@ -51,8 +52,8 @@ $('#buscarAsistencia').click(function () {
         return;
     }
 
-    cargarAsistenciab('mañana', 'tabla4',fecha);     // 08:30 a 10:40
-    cargarAsistenciab('mediodia', 'tabla5',fecha);   // 10:41 a 13:00
+    cargarAsistenciab('mañana', 'tabla4',fecha);     // 08:00 a 10:30 (servicio 8:30 am)
+    cargarAsistenciab('mediodia', 'tabla5',fecha);   // 10:31 a 13:00 (servicio 11:00 am)
     cargarAsistenciab('tarde', 'tabla6',fecha); 
 
    

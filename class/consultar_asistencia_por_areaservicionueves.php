@@ -10,17 +10,21 @@ include('../ajax/db_connect.php');
 $fecha = isset($_GET['fecha']) ? $_GET['fecha'] : date('Y-m-d');
 $turno = isset($_GET['turno']) ? $_GET['turno'] : 'mañana';
 
-// Definir rangos horarios según el turno
+// Rangos de hora de entrada de cada servicio. Son continuos en la mañana: cada niño
+// cuenta en un solo servicio (los segundos :59 evitan perder a quien entra en el límite).
 switch ($turno) {
     case 'mañana':
-        $hora_inicio = '08:30:00';
-        $hora_fin = '10:40:00';
+        // Servicio de 8:30 a 10:30 am (antes era a las 9:00); se cuenta desde media hora antes
+        $hora_inicio = '08:00:00';
+        $hora_fin = '10:30:59';
         break;
     case 'mediodia':
-        $hora_inicio = '10:41:00';
+        // Servicio de 11:00 am
+        $hora_inicio = '10:31:00';
         $hora_fin = '13:00:00';
         break;
     case 'tarde':
+        // Servicio de 4:00 pm
         $hora_inicio = '15:30:00';
         $hora_fin = '18:00:00';
         break;

@@ -436,7 +436,7 @@ include("class/verificar_sesion.php");
     <div class="col-md-4">
         <div class="card">
             <div class="card-header">
-                <h4>Asistencia por Área 9:00 am</h4>
+                <h4>Asistencia por Área 8:30 am</h4>
             </div>
             <div class="card-body" id="tabla1"></div>
         </div>
@@ -494,7 +494,7 @@ include("class/verificar_sesion.php");
     <div class="col-md-4">
         <div class="card">
             <div class="card-header">
-                <h4>Asistencia por Área 9:00 am</h4>
+                <h4>Asistencia por Área 8:30 am</h4>
             </div>
             <div class="card-body" id="tabla4"></div>
         </div>
