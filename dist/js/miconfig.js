@@ -126,6 +126,12 @@ $(document).ready(function() {
                 }
             });
         } else {
+            // Nombre del niño, de su fila en la tabla, para confirmar antes de quitarlo
+            const celdas = $('#ingresarsalir' + idnino).closest('tr').find('td');
+            const nombre = (celdas.eq(1).text().trim() + ' ' + celdas.eq(2).text().trim()).trim() || 'este niño';
+            if (!confirm("¿Quitar a " + nombre + " de la lista de hoy?\n\nSi fue un error, búscalo y regístralo de nuevo: recupera su mismo consecutivo.")) {
+                return;
+            }
             $.ajax({
                 type: "POST",
                 url: "class/actualizar_asistencia.php",
@@ -133,7 +139,7 @@ $(document).ready(function() {
                 dataType: "json",
                 success: function(response) {
                     if (response.status === 'success') {
-                        toastr.success("Estado actualizado correctamente", "Sistema");
+                        toastr.success("Se quitó de la lista de hoy.", "Asistencia");
                         let boton = $('#ingresarsalir' + idnino);
                         boton.removeClass('btn-success').addClass('btn-warning').text('Ingresar');
                         boton.attr('onclick', 'registrarAsistencia(' + idnino + ', 0)');
@@ -234,6 +240,11 @@ function registrarAsistenciaV2(idNino, idarea) {
                 asistenciasImpresas[res.id_asistencia] = true; // la sincronización no lo vuelve a imprimir
                 printTicket(res.nombre, res.apellido, res.consecutivo, res.codigoQR, res.cumplio);
                 validarFechaNacimiento(idNino);
+            } else if (res.status === 'recovered') {
+                // Lo habían quitado por error: no imprime, el niño ya tiene su sticker
+                asistenciasImpresas[res.id_asistencia] = true;
+                toastr.success(res.mensaje, "Asistencia recuperada");
+                $("#asistencia_mensaje").text(res.mensaje);
             } else if (res.status === 'already_registered') {
                 toastr.warning(res.mensaje, "Ya Registrado");
             } else {

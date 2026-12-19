@@ -21,9 +21,24 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit();
     }
 
+    if (!in_array($estado, ['0', '1'], true)) {
+        header('Content-Type: application/json');
+        echo json_encode(['status' => 'error', 'message' => 'Estado no válido']);
+        exit();
+    }
+
     // Preparar la consulta de actualización
-    $stmt = $conn->prepare("UPDATE asistencia SET estado = ? WHERE id_nino = ? AND fecha_asistencia = ?");
-    $stmt->bind_param("sis", $estado,$id_nino, $fecha_sistema);  // El tercer parámetro es un string ya que es una fecha
+    if ($estado === '0' && asistencia_guarda_quien_quito($conn)) {
+        // Auditoría: quién lo quitó de la lista y cuándo (solo si estaba en ella)
+        $id_usuario = (int)$_SESSION['usuario_id'];
+        $ahora = date('Y-m-d H:i:s');
+        $stmt = $conn->prepare("UPDATE asistencia SET estado = '0', id_usuario_quito = ?, fecha_quito = ?
+                                WHERE id_nino = ? AND fecha_asistencia = ? AND estado = '1'");
+        $stmt->bind_param("isis", $id_usuario, $ahora, $id_nino, $fecha_sistema);
+    } else {
+        $stmt = $conn->prepare("UPDATE asistencia SET estado = ? WHERE id_nino = ? AND fecha_asistencia = ?");
+        $stmt->bind_param("sis", $estado,$id_nino, $fecha_sistema);  // El tercer parámetro es un string ya que es una fecha
+    }
 
     // Ejecutar la consulta y verificar el resultado
     if ($stmt->execute()) {

@@ -36,3 +36,10 @@ function asistencia_guarda_usuario($conn)
     $res = $conn->query("SHOW COLUMNS FROM asistencia LIKE 'id_usuario_registro'");
     return $res && $res->num_rows > 0;
 }
+
+// Igual, para quién quitó a un niño de la lista (migración 2026-12-18_asistencia_quitada.sql)
+function asistencia_guarda_quien_quito($conn)
+{
+    $res = $conn->query("SHOW COLUMNS FROM asistencia LIKE 'id_usuario_quito'");
+    return $res && $res->num_rows > 0;
+}

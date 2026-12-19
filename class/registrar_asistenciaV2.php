@@ -64,6 +64,26 @@ for ($intento = 1; $intento <= $max_intentos; $intento++) {
         if ($resCheck->num_rows > 0) {
             $asistenciaExistente = $resCheck->fetch_assoc();
             $stmtCheck->close();
+
+            // Lo quitaron de la lista con el botón "Ingresado" (estado 0): se recupera la misma
+            // asistencia, con su consecutivo, su hora y quién lo registró. No se crea otra.
+            if ((string)$asistenciaExistente['estado'] !== '1') {
+                $stmtRecuperar = $conn->prepare("UPDATE asistencia SET estado = '1' WHERE id_asistencia = ?");
+                $stmtRecuperar->bind_param("i", $asistenciaExistente['id_asistencia']);
+                $stmtRecuperar->execute();
+                $stmtRecuperar->close();
+                $conn->commit();
+
+                echo json_encode([
+                    'status' => 'recovered',
+                    'estado' => '1',
+                    'mensaje' => 'El niño vuelve a la lista con su consecutivo '
+                        . $asistenciaExistente['consecutivo'] . '. Si necesita otro sticker, usa el botón de imprimir.',
+                    'consecutivo' => $asistenciaExistente['consecutivo'],
+                    'id_asistencia' => $asistenciaExistente['id_asistencia']
+                ]);
+                exit;
+            }
             $conn->commit();
 
             echo json_encode([
